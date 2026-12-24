@@ -1,0 +1,87 @@
+.page-title:first-child { padding-top: 44px; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px 28px; margin-top: 28px; border-bottom: 1px solid var(--ink); padding-bottom: 16px; }
+.ask label { grid-column: 1 / -1; font-size: 14px; color: var(--ink-soft); }
+.ask textarea { width: 100%; padding: 0; border: 0; border-radius: 0; background: none; resize: none; font: clamp(23px, 2.7vw, 34px)/1.25 var(--serif); letter-spacing: -.012em; field-sizing: content; min-height: 1.25em; }
+.ask textarea:focus { outline: none; }
+.ask:focus-within { box-shadow: 0 1px 0 var(--ink); }
+.ask-notes { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding: 14px 0 0; }
+.examples { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; font-size: 14px; color: var(--ink-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { padding: 4px 10px; background: var(--tint); border-radius: 3px; font-size: 13px; }
+.look-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 48px; margin: 34px 0 8px; }
+.look-bar .hint { display: flex; align-items: center; gap: 9px; }
+.held { display: flex; flex-wrap: wrap; gap: 8px; }
+.held li { display: flex; align-items: center; gap: 8px; height: 46px; padding-left: 8px; border: 1px solid var(--peg); border-radius: 3px; font-size: 13px; }
+.held img { width: 30px; height: 36px; }
+.held button { width: 40px; height: 44px; font-size: 19px; line-height: 1; }
+
+.looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; }
+.look { display: flex; flex-direction: column; min-width: 0; padding: 0 28px 8px; border-left: 1px solid var(--line); }
+.look:first-child { padding-left: 0; border-left: 0; }
+.look:last-child { padding-right: 0; }
+.looks-1 { grid-template-columns: minmax(0, 480px); }
+.looks-2 { grid-template-columns: repeat(2, minmax(0, 480px)); }
+.looks-1 .look { padding: 0; }
+.look-text { display: grid; justify-items: start; gap: 7px; padding-top: 18px; color: var(--ink-soft); text-wrap: pretty; }
+.look-text h2 { color: var(--ink); font-size: 23px; line-height: 1.2; }
+.look-text .button { margin-top: 10px; }
+
+.board { min-width: 0; }
+.look .board { flex: 1; display: flex; flex-direction: column; }
+.board-pieces { display: grid; grid-template-columns: 1.12fr 1fr; gap: 0 10px; border-top: 1px solid var(--ink); }
+.look .board-pieces { flex: 1; align-content: start; }
+.board-column { display: flex; flex-direction: column; min-width: 0; }
+.tile { position: relative; }
+.tile-swap { display: block; position: relative; width: 100%; padding: 12px 0 10px; text-align: center; }
+.tile .garment { aspect-ratio: 6 / 6.6; height: auto; transition: scale .3s var(--ease); }
+.tile.is-shoes .garment, .tile.is-accessories .garment { aspect-ratio: 6 / 4; }
+.tile.is-shoes .is-framed, .tile.is-accessories .is-framed { object-fit: cover; }
+.tile-name { display: block; padding: 0 4px; font-size: 13px; line-height: 1.3; }
+.tile-hint { display: block; height: 18px; font-size: 12px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; opacity: 0; transition: opacity .15s; }
+.tile-swap:hover .tile-hint, .tile-swap:focus-visible .tile-hint, .tile.is-open .tile-hint, .tile.is-held .tile-hint { opacity: 1; }
+.tile.is-held .tile-hint { text-decoration: none; }
+.tile-swap:hover .garment { scale: 1.03; }
+.tile.is-open { background: var(--tint); }
+.peg-button { position: absolute; z-index: 1; top: -6px; left: 50%; display: grid; justify-items: center; width: 44px; height: 32px; margin-left: -22px; padding-top: 0; align-items: start; }
+.peg-button .peg { width: 13px; height: 13px; transition: background .15s, scale .15s; }
+.peg-button:hover .peg { background: #f3dfb4; scale: 1.15; }
+.peg-button[aria-pressed='true'] .peg { background: var(--peg); }
+.board-column .tile + .tile { border-top: 1px solid var(--line); }
+.board-add { display: flex; flex-wrap: wrap; gap: 0 18px; padding-top: 8px; }
+.board-add .text-button { font-size: 13px; color: var(--ink-soft); }
+.tray { margin-top: 10px; padding: 12px 14px 14px; background: var(--tint); border-radius: 3px; }
+.tray-head { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; font-size: 13px; }
+.tray-head > span { flex: 1 1 100%; color: var(--ink-soft); }
+.tray-row { display: flex; gap: 6px; margin: 8px -14px 0; padding: 0 14px 6px; overflow-x: auto; scrollbar-width: thin; }
+.tray-row button { flex: 0 0 96px; padding: 6px 4px; border-radius: 3px; font-size: 12px; line-height: 1.3; }
+.tray-row button:hover { background: var(--paper); }
+.tray-row .garment { height: 92px; margin-bottom: 4px; }
+
+.flatlay { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4px; align-items: start; }
+.flatlay-piece { aspect-ratio: 1; }
+.flatlay-piece.is-shoes, .flatlay-piece.is-accessories { aspect-ratio: 1.7; }
+.flatlay-piece.is-shoes .is-framed, .flatlay-piece.is-accessories .is-framed { object-fit: cover; }
+.flatlay-empty { padding: 30px 0; color: var(--ink-soft); font-size: 13px; }
+.saved { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 44px 0; margin-top: 34px; }
+.saved article { display: grid; align-content: start; gap: 6px; position: relative; padding: 16px 30px 0 0; border-top: 1px solid var(--ink); }
+.saved article::before { content: ''; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--peg); }
+.saved h2 { margin-top: 8px; font-size: 20px; line-height: 1.22; }
+
+@media (max-width: 1040px) {
+  .looks, .looks-2 { grid-template-columns: minmax(0, 1fr); gap: 52px; }
+  .look, .look:first-child, .look:last-child { max-width: 560px; padding: 0; border: 0; }
+}
+@media (max-width: 760px) {
+  .page-title:first-child { padding-top: 26px; }
+  .ask { grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
+  .ask .button { justify-self: start; margin-top: 8px; }
+  .examples { flex-wrap: nowrap; width: calc(100vw - var(--gutter)); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .examples .text-button { min-height: 44px; }
+  .look-bar { margin-top: 20px; }
+  .look-bar .button { padding: 0 16px; }
+  .board-add .text-button, .tray-head .text-button { min-height: 40px; }
+  .saved { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 0; }
+  .saved article { padding-right: 16px; }
+  .saved h2 { font-size: 17px; }
+}
+@media (hover: none) { .tile-hint { opacity: 1; } }
